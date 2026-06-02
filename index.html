@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala do Futuro - Portal Educacional</title>
+    <meta name="description" content="Sala do Futuro - O portal escolar interativo para professores e alunos. Envie tarefas, avalie respostas e acompanhe o progresso de forma ágil e segura.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header id="app-header" style="display: none;">
+            <div class="logo-container">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Sala do Futuro</span>
+                <span class="logo-badge">Beta</span>
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-name" id="profile-name">Carregando...</div>
+                    <div class="user-role" id="profile-role">
+                        <span>•</span> <span id="profile-role-text">Professor</span>
+                    </div>
+                </div>
+                <button class="btn btn-danger btn-icon" id="btn-logout" title="Sair da Conta">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" x2="9" y1="12" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- View 1: Authentication / Landing -->
+        <main class="view-section active" id="view-auth">
+            <div class="auth-wrapper">
+                <div class="glass-card auth-card">
+                    <div class="auth-header">
+                        <h1 class="auth-title" id="auth-title">Entrar na Sala do Futuro</h1>
+                        <p class="auth-subtitle" id="auth-subtitle">Acesse o portal acadêmico inteligente</p>
+                    </div>
+
+                    <!-- Role Selector -->
+                    <div class="role-selector" id="role-selector">
+                        <div class="role-option active" id="role-student" data-role="aluno">
+                            <span class="icon">🎓</span>
+                            <span>Aluno</span>
+                        </div>
+                        <div class="role-option" id="role-teacher" data-role="professor">
+                            <span class="icon">👨‍🏫</span>
+                            <span>Professor</span>
+                        </div>
+                    </div>
+
+                    <!-- Auth Form -->
+                    <form id="auth-form" autocomplete="off">
+                        <!-- Name Field (Register Only) -->
+                        <div class="form-group" id="group-name" style="display: none;">
+                            <label for="input-name">Nome Completo</label>
+                            <input type="text" id="input-name" class="form-control" placeholder="Ex: Maria Oliveira">
+                        </div>
+
+                        <!-- Numeric Code Field (Login Only) -->
+                        <div class="form-group" id="group-code">
+                            <label for="input-code">Código de Acesso (Numérico)</label>
+                            <input type="text" id="input-code" class="form-control" placeholder="Ex: 582490" inputmode="numeric" pattern="[0-9]*">
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-group">
+                            <label for="input-password" id="label-password">Senha</label>
+                            <input type="password" id="input-password" class="form-control" placeholder="Digite sua senha" required>
+                        </div>
+
+                        <!-- Confirm Password Field (Register Only) -->
+                        <div class="form-group" id="group-confirm-password" style="display: none;">
+                            <label for="input-confirm-password">Confirmar Senha</label>
+                            <input type="password" id="input-confirm-password" class="form-control" placeholder="Confirme a senha">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="btn-auth-submit">
+                            Entrar
+                        </button>
+                    </form>
+
+                    <!-- Code Reveal Box (Registration Success) -->
+                    <div class="code-reveal-box" id="code-reveal-box" style="display: none;">
+                        <div class="code-reveal-title">CADASTRO REALIZADO COM SUCESSO!</div>
+                        <div class="code-reveal-number" id="generated-code">000000</div>
+                        <div class="code-reveal-desc">
+                            Guarde este código numérico. Você o usará junto com sua senha para fazer login futuramente.
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" id="btn-code-continue">
+                            Continuar para Login
+                        </button>
+                    </div>
+
+                    <div class="auth-footer">
+                        <span id="auth-footer-text">Não tem cadastro?</span>
+                        <a href="#" id="auth-toggle-link">Criar conta</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- View 2: Teacher Dashboard -->
+        <main class="view-section" id="view-teacher">
+            <div class="dashboard-container">
+                <div class="welcome-banner">
+                    <div>
+                        <h2 class="welcome-title">Sala dos Professores ⚡</h2>
+                        <p class="welcome-subtitle">Gerencie suas turmas, passe trabalhos e avalie os alunos.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-open-create-task-modal">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="12" x2="12" y1="5" y2="19"></line>
+                            <line x1="5" x2="19" y1="12" y2="12"></line>
+                        </svg>
+                        Nova Tarefa
+                    </button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Left Column: Tasks List & Pending Submissions -->
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <!-- Tasks List -->
+                        <div class="glass-card">
+                            <h3 class="section-card-title">
+                                <span>📋</span> Minhas Tarefas Criadas
+                            </h3>
+                            <div class="assignments-list" id="teacher-assignments-list">
+                                <!-- Dynamic assignments inject -->
+                            </div>
+                        </div>
+
+                        <!-- Submissions List -->
+                        <div class="glass-card">
+                            <h3 class="section-card-title">
+                                <span>📥</span> Respostas dos Alunos para Avaliar
+                            </h3>
+                            <div class="submissions-list" id="teacher-submissions-list">
+                                <!-- Dynamic submissions inject -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Student Directory -->
+                    <div>
+                        <div class="glass-card">
+                            <h3 class="section-card-title">
+                                <span>👥</span> Alunos Cadastrados
+                            </h3>
+                            <div id="teacher-student-list">
+                                <!-- Dynamic student directory inject -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- View 3: Student Dashboard -->
+        <main class="view-section" id="view-student">
+            <div class="dashboard-container">
+                <div class="welcome-banner">
+                    <div>
+                        <h2 class="welcome-title">Área do Aluno 🎓</h2>
+                        <p class="welcome-subtitle">Confira suas tarefas pendentes, envie respostas e veja suas notas.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Left Column: Assigned Tasks -->
+                    <div class="glass-card">
+                        <h3 class="section-card-title">
+                            <span>📝</span> Tarefas Disponíveis
+                        </h3>
+                        <div class="assignments-list" id="student-assignments-list">
+                            <!-- Dynamic assignments inject -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Stats & Grades Card -->
+                    <div>
+                        <div class="glass-card">
+                            <h3 class="section-card-title">
+                                <span>📊</span> Meu Rendimento
+                            </h3>
+                            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Média Geral</span>
+                                    <span style="font-weight: 700; font-size: 1.25rem;" id="student-stat-average">-</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Entregas Avaliadas</span>
+                                    <span style="font-weight: 700;" id="student-stat-graded">0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Pendentes</span>
+                                    <span style="font-weight: 700; color: var(--warning);" id="student-stat-pending">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal 1: Create Task (Teacher) -->
+    <div class="modal-overlay" id="modal-create-task">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Criar Nova Tarefa</h3>
+                <button class="modal-close" data-close="modal-create-task">&times;</button>
+            </div>
+            <form id="form-create-task">
+                <div class="form-group">
+                    <label for="task-title">Título da Tarefa</label>
+                    <input type="text" id="task-title" class="form-control" placeholder="Ex: Exercícios de Álgebra" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Instruções / Conteúdo</label>
+                    <textarea id="task-desc" class="form-control" rows="5" placeholder="Descreva o que os alunos devem fazer nesta atividade..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-due">Data de Entrega</label>
+                    <input type="date" id="task-due" class="form-control" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="modal-create-task">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Publicar Tarefa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Submit Response (Student) -->
+    <div class="modal-overlay" id="modal-submit-task">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="submit-modal-title">Enviar Resposta</h3>
+                <button class="modal-close" data-close="modal-submit-task">&times;</button>
+            </div>
+            <form id="form-submit-task">
+                <input type="hidden" id="submit-task-id">
+                <div class="form-group">
+                    <label>Instruções da Tarefa</label>
+                    <div id="submit-task-instructions" style="background: rgba(15, 23, 42, 0.4); padding: 0.75rem; border-radius: var(--border-radius-md); font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; max-height: 150px; overflow-y: auto; border: 1px solid var(--card-border); white-space: pre-line;">
+                        Instruções aqui
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="submit-answer">Sua Resposta / Trabalho</label>
+                    <textarea id="submit-answer" class="form-control" rows="6" placeholder="Escreva a sua resposta ou adicione os links do seu trabalho aqui..." required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="modal-submit-task">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Enviar Trabalho</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Grade Submission (Teacher) -->
+    <div class="modal-overlay" id="modal-grade-submission">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Avaliar Resposta</h3>
+                <button class="modal-close" data-close="modal-grade-submission">&times;</button>
+            </div>
+            <form id="form-grade-submission">
+                <input type="hidden" id="grade-submission-id">
+                
+                <div style="margin-bottom: 1.25rem;">
+                    <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600; text-transform: uppercase;">Aluno</div>
+                    <div style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;" id="grade-student-name">Carregando...</div>
+                </div>
+                
+                <div style="margin-bottom: 1.25rem;">
+                    <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600; text-transform: uppercase;">Tarefa</div>
+                    <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem;" id="grade-task-title">Carregando...</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Resposta Enviada pelo Aluno</label>
+                    <div id="grade-answer-content" style="background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: var(--border-radius-md); font-size: 0.9rem; color: var(--text-primary); border: 1px solid var(--card-border); max-height: 200px; overflow-y: auto; white-space: pre-line; word-break: break-word;">
+                        Resposta aqui
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="grade-value" style="display: flex; justify-content: space-between;">
+                        <span>Nota da Atividade (1 a 10)</span>
+                        <span style="font-weight: 700; color: var(--success);" id="grade-value-display">10</span>
+                    </label>
+                    <input type="range" id="grade-value" class="form-control" min="1" max="10" step="1" value="10" style="padding: 0.25rem 0;" oninput="document.getElementById('grade-value-display').innerText = this.value">
+                </div>
+
+                <div class="form-group">
+                    <label for="grade-feedback">Feedback / Comentários</label>
+                    <textarea id="grade-feedback" class="form-control" rows="3" placeholder="Parabéns pelo trabalho! Seus pontos fortes foram..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="modal-grade-submission">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Nota</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
